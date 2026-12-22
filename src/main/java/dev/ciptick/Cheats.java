@@ -11,13 +11,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.UUID;
 
-/** Noclip and long reach. Singleplayer / LAN host only: both need the integrated server. */
 public class Cheats {
-	/** Player with noclip on, or null. Read by both client and server threads. */
 	public static volatile UUID noclip;
 	private static boolean reach;
 
-	// one shared instance: re-applying the same object does not resync the attribute
 	private static final AttributeModifier REACH = new AttributeModifier(
 			Identifier.fromNamespaceAndPath("ciptick", "reach"), 64, AttributeModifier.Operation.ADD_VALUE);
 
@@ -33,7 +30,6 @@ public class Cheats {
 		message(mc, "reach", reach);
 	}
 
-	/** Runs every client tick, so the modifier also comes back after respawn. */
 	static void tick(Minecraft mc) {
 		IntegratedServer server = mc.getSingleplayerServer();
 		if (mc.level == null || server == null) {

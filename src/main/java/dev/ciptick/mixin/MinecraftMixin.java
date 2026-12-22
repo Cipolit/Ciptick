@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Vanilla only slows the client down with the tick rate; this also speeds it up above 20 TPS. */
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
 	@Shadow
@@ -17,7 +16,6 @@ public class MinecraftMixin {
 
 	@Inject(method = "getTickTargetMillis", at = @At("RETURN"), cancellable = true)
 	private void ciptick$fastClient(float defaultMillis, CallbackInfoReturnable<Float> cir) {
-		// client stays at 20 TPS, so the player moves normally; overrides syncClient
 		if (Config.INSTANCE.normalPlayer) {
 			cir.setReturnValue(defaultMillis);
 			return;

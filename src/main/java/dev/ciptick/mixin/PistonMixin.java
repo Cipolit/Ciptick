@@ -15,13 +15,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Client only: keeps moving pistons on the server's tick speed and smooths their animation. */
 @Mixin(PistonMovingBlockEntity.class)
 public class PistonMixin {
 	@Shadow private float progress;
 	@Shadow private float progressO;
 
-	/** Fraction of a piston tick still owed, when client and server run at different speeds. */
 	@Unique private float ciptick$owed;
 	@Unique private static boolean ciptick$extraTick;
 
@@ -39,7 +37,6 @@ public class PistonMixin {
 			return;
 		}
 		self.ciptick$owed -= 1f;
-		// server faster than client: run the missing ticks now
 		ciptick$extraTick = true;
 		while (self.ciptick$owed >= 1f && !piston.isRemoved()) {
 			self.ciptick$owed -= 1f;
@@ -54,10 +51,8 @@ public class PistonMixin {
 		Level level = ((BlockEntity) (Object) this).getLevel();
 		if (level == null || !level.isClientSide()) return;
 		float ratio = Ciptick.serverPerClientTick(level);
-		// position inside the current piston tick
 		float partial = ratio == 1f ? partialTick : Math.min(1f, ciptick$owed + partialTick * ratio);
 		if (Config.INSTANCE.smoothPiston) {
-			// 2 ticks = G4mespeed "pause at end", 3 = no pause
 			cir.setReturnValue(progressO >= 1f ? 1f
 					: Math.min(1f, (progress * 2 + partial) / Config.INSTANCE.pistonTicks));
 		} else if (ratio != 1f) {

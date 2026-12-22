@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Sound pitch follows the tick speed, like G4mespeed's "shift pitch". */
 @Mixin(SoundEngine.class)
 public class SoundEngineMixin {
 	@Inject(method = "calculatePitch", at = @At("RETURN"), cancellable = true)

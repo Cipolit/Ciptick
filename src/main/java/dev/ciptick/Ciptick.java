@@ -45,11 +45,9 @@ public class Ciptick implements ClientModInitializer {
 		});
 	}
 
-	/** How many ticks the server runs for each client tick; 1 when they are in step. */
 	public static float serverPerClientTick(Level level) {
 		if (!level.tickRateManager().runsNormally()) return 1f;
 		float rate = level.tickRateManager().tickrate();
-		// the client stays at 20 TPS with normalPlayer, or above 20 without syncClient
 		boolean clientAt20 = Config.INSTANCE.normalPlayer || (!Config.INSTANCE.syncClient && rate > 20);
 		return clientAt20 ? rate / 20f : 1f;
 	}
@@ -65,7 +63,6 @@ public class Ciptick implements ClientModInitializer {
 		if (server != null) {
 			server.execute(() -> server.tickRateManager().setTickRate(rate));
 		} else {
-			// multiplayer: needs operator permission, the server decides
 			mc.player.connection.sendCommand("tick rate " + rate);
 		}
 		if (Config.INSTANCE.showMessage) {
