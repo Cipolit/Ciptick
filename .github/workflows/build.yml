@@ -10,3 +10,10 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v7
         with: { name: Ciptick, path: build/libs/ }
+      - name: javap
+        run: |
+          JAR=$(find ~/.gradle/caches/fabric-loom .gradle -name '*.jar' 2>/dev/null | while read j; do unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/entity/player/Player.class' && echo "$j" && break; done)
+          echo "JAR=$JAR"
+          javap -c -p -cp "$JAR" net.minecraft.world.entity.player.Player | awk '/ public void tick\(\);/,/areturn|: return$/' | head -60
+          javap -constants -p -cp "$JAR" net.minecraft.world.entity.ai.attributes.Attributes | grep RANGE
+          javap -p -cp "$JAR" net.minecraft.world.entity.ai.attributes.AttributeInstance | grep -i modifier
