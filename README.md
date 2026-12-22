@@ -7,7 +7,7 @@
 **Change Minecraft tick speed with keybinds and smooth your pistons.**
 
 [![build](https://github.com/Cipolit/Ciptick/actions/workflows/build.yml/badge.svg)](https://github.com/Cipolit/Ciptick/actions/workflows/build.yml)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.4-3C8527)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-3C8527)
 ![Loader](https://img.shields.io/badge/Loader-Fabric-DBD0B4)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
 
@@ -39,7 +39,7 @@ On multiplayer, Ciptick sends `/tick rate`, so you need operator permission.
 
 | | Version |
 |---|---|
-| Minecraft | 26.4 |
+| Minecraft | 26.4.1 |
 | Fabric Loader | 0.20.1 or newer |
 | Java | 25 or newer |
 | [Fabric API](https://modrinth.com/mod/fabric-api) | required |
@@ -48,8 +48,8 @@ On multiplayer, Ciptick sends `/tick rate`, so you need operator permission.
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.4.
-2. Download the `Ciptick` jar from the latest [release](https://github.com/Cipolit/Ciptick/releases/latest).
+1. Install Fabric Loader for Minecraft 26.4.1.
+2. Download the jar from the latest [build of the 26.4.1 branch](../../actions/workflows/build.yml?query=branch%3A26.4.1).
 3. Put the Ciptick jar, Fabric API and YetAnotherConfigLib into your `mods` folder.
 
 ## Usage
