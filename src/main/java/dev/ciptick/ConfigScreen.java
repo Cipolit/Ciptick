@@ -1,0 +1,56 @@
+package dev.ciptick;
+
+import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+public class ConfigScreen {
+	public static Screen create(Screen parent) {
+		Config c = Config.INSTANCE;
+		return YetAnotherConfigLib.createBuilder()
+				.title(text("title"))
+				.category(ConfigCategory.createBuilder()
+						.name(text("title"))
+						.option(Option.<Integer>createBuilder()
+								.name(text("step"))
+								.binding(5, () -> c.step, v -> c.step = v)
+								.controller(o -> IntegerSliderControllerBuilder.create(o).range(1, 20).step(1))
+								.build())
+						.option(Option.<Integer>createBuilder()
+								.name(text("toggleRate"))
+								.binding(40, () -> c.toggleRate, v -> c.toggleRate = v)
+								.controller(o -> IntegerSliderControllerBuilder.create(o).range(1, 200).step(1))
+								.build())
+						.option(Option.<Boolean>createBuilder()
+								.name(text("syncClient"))
+								.binding(true, () -> c.syncClient, v -> c.syncClient = v)
+								.controller(TickBoxControllerBuilder::create)
+								.build())
+						.option(Option.<Boolean>createBuilder()
+								.name(text("showMessage"))
+								.binding(true, () -> c.showMessage, v -> c.showMessage = v)
+								.controller(TickBoxControllerBuilder::create)
+								.build())
+						.option(Option.<Boolean>createBuilder()
+								.name(text("smoothPiston"))
+								.binding(true, () -> c.smoothPiston, v -> c.smoothPiston = v)
+								.controller(TickBoxControllerBuilder::create)
+								.build())
+						.option(Option.<Float>createBuilder()
+								.name(text("pistonTicks"))
+								.binding(3f, () -> c.pistonTicks, v -> c.pistonTicks = v)
+								.controller(o -> FloatSliderControllerBuilder.create(o).range(2f, 3f).step(0.1f))
+								.build())
+						.build())
+				.save(Config::save)
+				.build()
+				.generateScreen(parent);
+	}
+
+	private static Component text(String key) {
+		return Component.translatable("config.ciptick." + key);
+	}
+}

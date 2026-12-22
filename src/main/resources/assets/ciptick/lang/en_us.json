@@ -1,0 +1,18 @@
+{
+  "key.category.ciptick.main": "Ciptick",
+  "key.ciptick.faster": "Faster",
+  "key.ciptick.slower": "Slower",
+  "key.ciptick.double": "Double speed",
+  "key.ciptick.halve": "Halve speed",
+  "key.ciptick.reset": "Reset to 20 TPS",
+  "key.ciptick.toggle": "Toggle speed",
+  "key.ciptick.config": "Open settings",
+  "message.ciptick.rate": "Speed: %s TPS",
+  "config.ciptick.title": "Ciptick Settings",
+  "config.ciptick.step": "Step per key press",
+  "config.ciptick.toggleRate": "Toggle speed (TPS)",
+  "config.ciptick.syncClient": "Speed up client too",
+  "config.ciptick.showMessage": "Show speed message",
+  "config.ciptick.smoothPiston": "Smooth pistons",
+  "config.ciptick.pistonTicks": "Piston animation length (ticks)"
+}

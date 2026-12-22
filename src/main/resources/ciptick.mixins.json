@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.ciptick.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["MinecraftMixin", "PistonMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,18 @@
+{
+  "key.category.ciptick.main": "Ciptick",
+  "key.ciptick.faster": "Percepat",
+  "key.ciptick.slower": "Perlambat",
+  "key.ciptick.double": "Kecepatan 2x",
+  "key.ciptick.halve": "Kecepatan setengah",
+  "key.ciptick.reset": "Reset ke 20 TPS",
+  "key.ciptick.toggle": "Toggle kecepatan",
+  "key.ciptick.config": "Buka pengaturan",
+  "message.ciptick.rate": "Kecepatan: %s TPS",
+  "config.ciptick.title": "Pengaturan Ciptick",
+  "config.ciptick.step": "Langkah per tekan",
+  "config.ciptick.toggleRate": "Kecepatan toggle (TPS)",
+  "config.ciptick.syncClient": "Percepat client juga",
+  "config.ciptick.showMessage": "Tampilkan pesan",
+  "config.ciptick.smoothPiston": "Piston mulus",
+  "config.ciptick.pistonTicks": "Durasi animasi piston (tick)"
+}

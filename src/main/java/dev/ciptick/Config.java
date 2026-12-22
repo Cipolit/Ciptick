@@ -1,0 +1,46 @@
+package dev.ciptick;
+
+import com.google.gson.Gson;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Config {
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("ciptick.json");
+
+	public boolean syncClient = true;
+	public boolean showMessage = true;
+	public int step = 5;
+	public int toggleRate = 40;
+	public boolean smoothPiston = true;
+	public float pistonTicks = 3f;
+
+	public static Config INSTANCE = load();
+
+	private static Config load() {
+		try {
+			if (Files.exists(FILE)) {
+				Config c = new Gson().fromJson(Files.readString(FILE), Config.class);
+				if (c != null) {
+					c.step = Math.clamp(c.step, 1, 20);
+					c.toggleRate = Math.clamp(c.toggleRate, 1, 200);
+					c.pistonTicks = Math.clamp(c.pistonTicks, 2f, 3f);
+					return c;
+				}
+			}
+		} catch (IOException | RuntimeException e) {
+			System.err.println("[Ciptick] config rusak, pakai default: " + e);
+		}
+		return new Config();
+	}
+
+	public static void save() {
+		try {
+			Files.writeString(FILE, new Gson().toJson(INSTANCE));
+		} catch (IOException e) {
+			System.err.println("[Ciptick] gagal simpan config: " + e);
+		}
+	}
+}
