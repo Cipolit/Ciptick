@@ -16,7 +16,8 @@ public class Config {
 	public int step = 1;
 	public int toggleRate = 40;
 	public boolean smoothPiston = true;
-	public float pistonTicks = 3f;
+	public float pistonTicks = 2f;
+	public boolean shiftPitch = true;
 
 	public static Config INSTANCE = load();
 

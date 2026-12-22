@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
 import org.lwjgl.sdl.SDLScancode;
 
 public class Ciptick implements ClientModInitializer {
@@ -42,6 +43,15 @@ public class Ciptick implements ClientModInitializer {
 			while (toggle.consumeClick()) setRate(mc, now == 20 ? Config.INSTANCE.toggleRate : 20);
 			while (config.consumeClick()) mc.gui.setScreen(ConfigScreen.create(null));
 		});
+	}
+
+	/** How many ticks the server runs for each client tick; 1 when they are in step. */
+	public static float serverPerClientTick(Level level) {
+		if (!level.tickRateManager().runsNormally()) return 1f;
+		float rate = level.tickRateManager().tickrate();
+		// the client stays at 20 TPS with normalPlayer, or above 20 without syncClient
+		boolean clientAt20 = Config.INSTANCE.normalPlayer || (!Config.INSTANCE.syncClient && rate > 20);
+		return clientAt20 ? rate / 20f : 1f;
 	}
 
 	private static KeyMapping key(String name, int code) {

@@ -21,6 +21,7 @@
   "config.ciptick.syncClient": "Speed up client too",
   "config.ciptick.normalPlayer": "Player ignores tick speed",
   "config.ciptick.showMessage": "Show speed message",
+  "config.ciptick.shiftPitch": "Sound pitch follows speed",
   "config.ciptick.smoothPiston": "Smooth pistons",
   "config.ciptick.pistonTicks": "Piston animation length (ticks)"
 }

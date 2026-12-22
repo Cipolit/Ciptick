@@ -21,6 +21,7 @@
   "config.ciptick.syncClient": "Percepat client juga",
   "config.ciptick.normalPlayer": "Player tidak terkena efek TPS",
   "config.ciptick.showMessage": "Tampilkan pesan",
+  "config.ciptick.shiftPitch": "Pitch suara ikut kecepatan",
   "config.ciptick.smoothPiston": "Piston mulus",
   "config.ciptick.pistonTicks": "Durasi animasi piston (tick)"
 }
