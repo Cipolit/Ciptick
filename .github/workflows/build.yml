@@ -13,5 +13,4 @@ jobs:
       - name: javap
         run: |
           JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          javap -p -cp "$JAR" net.minecraft.world.level.block.piston.PistonMovingBlockEntity | grep -E 'tick|getProgress'
-          javap -c -p -cp "$JAR" net.minecraft.client.renderer.blockentity.PistonHeadRenderer | awk '/extractRenderState\(net.minecraft.world.level.block.piston/,/: return$/' | head -150
+          javap -p -cp "$JAR" net.minecraft.client.sounds.SoundEngine | grep -iE 'pitch'
