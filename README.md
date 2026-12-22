@@ -4,7 +4,7 @@
 
 # Ciptick
 
-**Change Minecraft tick speed with keybinds and smooth your pistons.**
+**Control Minecraft tick speed with smooth pistons, matching sound pitch, noclip and long reach.**
 
 [![build](https://github.com/Cipolit/Ciptick/actions/workflows/build.yml/badge.svg)](https://github.com/Cipolit/Ciptick/actions/workflows/build.yml)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-3C8527)
