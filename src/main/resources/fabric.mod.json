@@ -3,7 +3,7 @@
   "id": "ciptick",
   "version": "${version}",
   "name": "Ciptick",
-  "description": "Change game speed with keybinds, G4mespeed style.",
+  "description": "Control Minecraft tick speed with smooth pistons, matching sound pitch, noclip and long reach.",
   "license": "GPL-3.0-only",
   "icon": "assets/ciptick/icon.png",
   "environment": "client",
