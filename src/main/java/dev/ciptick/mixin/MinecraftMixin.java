@@ -17,6 +17,11 @@ public class MinecraftMixin {
 
 	@Inject(method = "getTickTargetMillis", at = @At("RETURN"), cancellable = true)
 	private void ciptick$fastClient(float defaultMillis, CallbackInfoReturnable<Float> cir) {
+		// client stays at 20 TPS, so the player moves normally; overrides syncClient
+		if (Config.INSTANCE.normalPlayer) {
+			cir.setReturnValue(defaultMillis);
+			return;
+		}
 		if (!Config.INSTANCE.syncClient || level == null || !level.tickRateManager().runsNormally()) return;
 		float millis = level.tickRateManager().millisecondsPerTick();
 		if (millis < cir.getReturnValueF()) cir.setReturnValue(millis);

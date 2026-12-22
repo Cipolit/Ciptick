@@ -25,6 +25,7 @@
 
 - Speed from 1 to 200 TPS
 - Client speeds up with the server above 20 TPS
+- Optional: player moves at normal speed while the world is faster or slower
 - Smooth piston animation, 2 to 3 ticks
 - Speed message on screen (optional)
 - English and Indonesian

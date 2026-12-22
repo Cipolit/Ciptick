@@ -11,6 +11,7 @@ public class Config {
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("ciptick.json");
 
 	public boolean syncClient = true;
+	public boolean normalPlayer = false;
 	public boolean showMessage = true;
 	public int step = 1;
 	public int toggleRate = 40;
