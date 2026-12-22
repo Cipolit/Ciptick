@@ -12,9 +12,11 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v7
         with: { name: Ciptick, path: build/libs/ }
-      - if: github.ref == 'refs/heads/26.4.1'
+      - if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/26.4.1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(grep -oP '^(mod_)?version=\K.*' gradle.properties)
-          gh release upload "v${v%+*}" build/libs/*.jar --clobber
+          tag="v${v%+*}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title "Ciptick $tag" --notes "Ciptick $tag for Minecraft 26.4 and 26.4.1 (Fabric)."
+          gh release upload "$tag" build/libs/*.jar --clobber
