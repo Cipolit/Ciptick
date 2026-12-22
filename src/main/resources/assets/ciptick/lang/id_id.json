@@ -1,4 +1,11 @@
 {
+  "key.ciptick.noclip": "Toggle noclip",
+  "key.ciptick.reach": "Toggle jangkauan jauh",
+  "message.ciptick.noclip.on": "Noclip: ON (saat terbang)",
+  "message.ciptick.noclip.off": "Noclip: OFF",
+  "message.ciptick.reach.on": "Jangkauan jauh: ON",
+  "message.ciptick.reach.off": "Jangkauan jauh: OFF",
+  "message.ciptick.singleplayer": "Hanya singleplayer",
   "key.category.ciptick.main": "Ciptick",
   "key.ciptick.faster": "Percepat",
   "key.ciptick.slower": "Perlambat",

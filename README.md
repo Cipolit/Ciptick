@@ -22,6 +22,8 @@
 | Reset to 20 TPS | R |
 | Toggle between 20 TPS and your own speed | Home |
 | Open settings | U |
+| Noclip, while flying (singleplayer) | N |
+| Long reach, 64 blocks (singleplayer) | V |
 
 - Speed from 1 to 200 TPS
 - Client speeds up with the server above 20 TPS

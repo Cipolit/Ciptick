@@ -25,8 +25,14 @@ public class Ciptick implements ClientModInitializer {
 		KeyMapping toggle = key("toggle", SDLScancode.SDL_SCANCODE_HOME);
 		KeyMapping config = key("config", InputConstants.KEY_U);
 
+		KeyMapping noclip = key("noclip", InputConstants.KEY_N);
+		KeyMapping reach = key("reach", InputConstants.KEY_V);
+
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			Cheats.tick(mc);
 			if (mc.level == null) return;
+			while (noclip.consumeClick()) Cheats.toggleNoclip(mc);
+			while (reach.consumeClick()) Cheats.toggleReach(mc);
 			float now = mc.level.tickRateManager().tickrate();
 			while (faster.consumeClick()) setRate(mc, now + Config.INSTANCE.step);
 			while (slower.consumeClick()) setRate(mc, now - Config.INSTANCE.step);

@@ -1,4 +1,11 @@
 {
+  "key.ciptick.noclip": "Toggle noclip",
+  "key.ciptick.reach": "Toggle long reach",
+  "message.ciptick.noclip.on": "Noclip: ON (while flying)",
+  "message.ciptick.noclip.off": "Noclip: OFF",
+  "message.ciptick.reach.on": "Long reach: ON",
+  "message.ciptick.reach.off": "Long reach: OFF",
+  "message.ciptick.singleplayer": "Singleplayer only",
   "key.category.ciptick.main": "Ciptick",
   "key.ciptick.faster": "Faster",
   "key.ciptick.slower": "Slower",
