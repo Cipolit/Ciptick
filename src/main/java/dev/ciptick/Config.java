@@ -12,7 +12,7 @@ public class Config {
 
 	public boolean syncClient = true;
 	public boolean showMessage = true;
-	public int step = 5;
+	public int step = 1;
 	public int toggleRate = 40;
 	public boolean smoothPiston = true;
 	public float pistonTicks = 3f;

@@ -16,7 +16,7 @@ public class ConfigScreen {
 						.name(text("title"))
 						.option(Option.<Integer>createBuilder()
 								.name(text("step"))
-								.binding(5, () -> c.step, v -> c.step = v)
+								.binding(1, () -> c.step, v -> c.step = v)
 								.controller(o -> IntegerSliderControllerBuilder.create(o).range(1, 20).step(1))
 								.build())
 						.option(Option.<Integer>createBuilder()
