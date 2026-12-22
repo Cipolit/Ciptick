@@ -17,4 +17,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(grep -oP '^(mod_)?version=\K.*' gradle.properties)
-          gh release view "v$v" >/dev/null 2>&1 || gh release create "v$v" --latest=false build/libs/*.jar --target "$GITHUB_SHA" --title "Ciptick v$v" --notes "Ciptick v$v for Minecraft 26.4.1 (Fabric)."
+          gh release upload "v${v%+*}" build/libs/*.jar --clobber
