@@ -22,6 +22,7 @@ public class PistonMixin {
 
 	@Unique private float ciptick$owed;
 	@Unique private static boolean ciptick$extraTick;
+	@Unique private long ciptick$start;
 
 	@Inject(method = "tick", at = @At("HEAD"), cancellable = true)
 	private static void ciptick$followServer(Level level, BlockPos pos, BlockState state,
@@ -53,8 +54,14 @@ public class PistonMixin {
 		float ratio = Ciptick.serverPerClientTick(level);
 		float partial = ratio == 1f ? partialTick : ciptick$owed + partialTick * ratio;
 		if (Config.INSTANCE.smoothPiston) {
-			cir.setReturnValue(progressO >= 1f ? 1f
-					: Math.min(1f, (progress * 2 + partial) / Config.INSTANCE.pistonTicks));
+			float shown = (progress * 2 + partial) / Config.INSTANCE.pistonTicks;
+			if (level.tickRateManager().runsNormally()) {
+				long now = System.nanoTime();
+				if (ciptick$start == 0) ciptick$start = now;
+				float ticks = (now - ciptick$start) / 1e9f * level.tickRateManager().tickrate();
+				shown = Math.max(progressO, ticks / Config.INSTANCE.pistonTicks);
+			}
+			cir.setReturnValue(progressO >= 1f ? 1f : Math.min(1f, shown));
 		} else if (ratio != 1f) {
 			cir.setReturnValue(Math.min(1f, progressO + (progress - progressO) * partial));
 		}
