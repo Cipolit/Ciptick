@@ -13,4 +13,11 @@ jobs:
       - name: javap
         run: |
           JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          javap -p -cp "$JAR" net.minecraft.client.sounds.SoundEngine | grep -iE 'pitch'
+          P=net.minecraft.world.entity.player.Player
+          javap -c -p -cp "$JAR" $P | awk '/void updatePlayerPose\(\);/,/: return$/'
+          javap -c -p -cp "$JAR" net.minecraft.client.Camera > cam.txt
+          grep -E '^  [a-zA-Z].*\(' cam.txt
+          awk '/float getMaxZoom\(float\);/,/: freturn$/' cam.txt
+          for c in $(unzip -l "$JAR" | awk '{print $4}' | grep -E '^net/minecraft/client/(renderer|Camera)' | grep '\.class$' | sed 's/\.class$//'); do
+            javap -c -p -cp "$JAR" "$c" | awk -v c="$c" '/^  [^ ].*\(.*\);$/{m=$0} /isSpectator|noPhysics/{print c" | "m" | "$0}'
+          done
