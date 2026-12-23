@@ -5,7 +5,10 @@ plugins {
 repositories {
 	exclusiveContent {
 		forRepository { maven { url = 'https://maven.isxander.dev/releases' } }
-		filter { includeGroup 'dev.isxander' }
+		filter {
+			includeGroup 'dev.isxander'
+			includeGroup 'org.quiltmc.parsers'
+		}
 	}
 	exclusiveContent {
 		forRepository { maven { url = 'https://maven.terraformersmc.com/releases' } }
