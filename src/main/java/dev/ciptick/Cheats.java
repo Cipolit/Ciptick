@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.UUID;
 
@@ -17,6 +18,10 @@ public class Cheats {
 
 	private static final AttributeModifier REACH = new AttributeModifier(
 			Identifier.fromNamespaceAndPath("ciptick", "reach"), 64, AttributeModifier.Operation.ADD_VALUE);
+
+	public static boolean isNoclipping(Player player) {
+		return player != null && player.getUUID().equals(noclip) && player.getAbilities().flying;
+	}
 
 	static void toggleNoclip(Minecraft mc) {
 		if (!singleplayer(mc)) return;

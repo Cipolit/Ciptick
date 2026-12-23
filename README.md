@@ -49,7 +49,7 @@ On multiplayer, Ciptick sends `/tick rate`, so you need operator permission.
 ## Installation
 
 1. Install Fabric Loader for Minecraft 26.4.
-2. Download `ciptick-1.0.1+26.4.jar` from the [v1.0.1 release](https://github.com/Cipolit/Ciptick/releases/tag/v1.0.1).
+2. Download `ciptick-1.0.2+26.4.jar` from the [v1.0.2 release](https://github.com/Cipolit/Ciptick/releases/tag/v1.0.2).
 3. Put the Ciptick jar, Fabric API and YetAnotherConfigLib into your `mods` folder.
 
 ## Usage
