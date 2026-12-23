@@ -51,12 +51,12 @@ public class PistonMixin {
 		Level level = ((BlockEntity) (Object) this).getLevel();
 		if (level == null || !level.isClientSide()) return;
 		float ratio = Ciptick.serverPerClientTick(level);
-		float partial = ratio == 1f ? partialTick : Math.min(1f, ciptick$owed + partialTick * ratio);
+		float partial = ratio == 1f ? partialTick : ciptick$owed + partialTick * ratio;
 		if (Config.INSTANCE.smoothPiston) {
 			cir.setReturnValue(progressO >= 1f ? 1f
 					: Math.min(1f, (progress * 2 + partial) / Config.INSTANCE.pistonTicks));
 		} else if (ratio != 1f) {
-			cir.setReturnValue(progressO + (progress - progressO) * partial);
+			cir.setReturnValue(Math.min(1f, progressO + (progress - progressO) * partial));
 		}
 	}
 }

@@ -12,7 +12,7 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v7
         with: { name: Ciptick, path: build/libs/ }
-      - if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/26.4.1'
+      - if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
