@@ -3,8 +3,14 @@ plugins {
 }
 
 repositories {
-	maven { url = 'https://maven.isxander.dev/releases' }
-	maven { url = 'https://maven.terraformersmc.com/releases' }
+	exclusiveContent {
+		forRepository { maven { url = 'https://maven.isxander.dev/releases' } }
+		filter { includeGroup 'dev.isxander' }
+	}
+	exclusiveContent {
+		forRepository { maven { url = 'https://maven.terraformersmc.com/releases' } }
+		filter { includeGroup 'com.terraformersmc' }
+	}
 }
 
 dependencies {
