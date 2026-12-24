@@ -39,5 +39,11 @@
   "config.ciptick.ditherPixelSize": "Ukuran pixel dithering",
   "config.ciptick.ditherPixelSize.desc": "Ukuran tiap titik dalam pixel layar. Makin besar makin kasar.",
   "config.ciptick.ditherVisibility": "Keterlihatan dithering terdekat (%)",
-  "config.ciptick.ditherVisibility.desc": "Seberapa terlihat block terdekat. 0 hilang total, 100 efek mati."
+  "config.ciptick.ditherVisibility.desc": "Seberapa terlihat block terdekat. 0 hilang total, 100 efek mati.",
+  "key.ciptick.freeze": "Bekukan / lanjutkan tick",
+  "key.ciptick.tickStep": "Maju satu tick",
+  "message.ciptick.freeze.on": "Tick: BEKU",
+  "message.ciptick.freeze.off": "Tick: jalan",
+  "message.ciptick.step": "Maju 1 tick",
+  "message.ciptick.step.unfrozen": "Bekukan tick dulu"
 }

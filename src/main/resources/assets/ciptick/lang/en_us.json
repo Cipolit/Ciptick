@@ -39,5 +39,11 @@
   "config.ciptick.ditherPixelSize": "Dithering pixel size",
   "config.ciptick.ditherPixelSize.desc": "Size of each dot in screen pixels. Higher is chunkier.",
   "config.ciptick.ditherVisibility": "Dithering nearest visibility (%)",
-  "config.ciptick.ditherVisibility.desc": "How much of the closest blocks stays visible. 0 hides them, 100 turns the effect off."
+  "config.ciptick.ditherVisibility.desc": "How much of the closest blocks stays visible. 0 hides them, 100 turns the effect off.",
+  "key.ciptick.freeze": "Freeze / unfreeze ticks",
+  "key.ciptick.tickStep": "Step one tick",
+  "message.ciptick.freeze.on": "Ticks: FROZEN",
+  "message.ciptick.freeze.off": "Ticks: running",
+  "message.ciptick.step": "Stepped 1 tick",
+  "message.ciptick.step.unfrozen": "Freeze ticks first"
 }
