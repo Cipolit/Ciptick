@@ -1,6 +1,7 @@
 package dev.ciptick.mixin;
 
 import dev.ciptick.Cheats;
+import dev.ciptick.Config;
 import dev.ciptick.Dither;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.FogRenderer;
@@ -13,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void ciptick$markNoclip(CallbackInfoReturnable<FogData> cir) {
-        if (!Cheats.isNoclipping(Cheats.body)) return;
+        if (!Config.INSTANCE.dithering || !Cheats.isNoclipping(Cheats.body)) return;
         FogData fog = cir.getReturnValue();
         fog.environmentalStart = Dither.MARKER;
         fog.environmentalEnd = 1.0E12F;

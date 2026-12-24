@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class EntityMixin {
 	@Inject(method = "getPistonPushReaction", at = @At("HEAD"), cancellable = true)
 	private void ciptick$ignorePiston(CallbackInfoReturnable<PushReaction> cir) {
-		if ((Object) this instanceof Player player && Cheats.isNoclipping(player)) cir.setReturnValue(PushReaction.IGNORE);
+		if ((Object) this instanceof Player player && Cheats.isNoclipping(player)) cir.setReturnValue(PushReaction.IGNORE_ENTITY);
 	}
 }

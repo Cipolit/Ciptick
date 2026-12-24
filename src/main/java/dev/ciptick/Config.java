@@ -18,6 +18,7 @@ public class Config {
 	public boolean smoothPiston = true;
 	public float pistonTicks = 2f;
 	public boolean shiftPitch = true;
+	public boolean dithering = true;
 
 	public static Config INSTANCE = load();
 

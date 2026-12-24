@@ -23,5 +23,6 @@
   "config.ciptick.showMessage": "Show speed message",
   "config.ciptick.shiftPitch": "Sound pitch follows speed",
   "config.ciptick.smoothPiston": "Smooth pistons",
-  "config.ciptick.pistonTicks": "Piston animation length (ticks)"
+  "config.ciptick.pistonTicks": "Piston animation length (ticks)",
+  "config.ciptick.dithering": "Noclip dithering (see-through blocks)"
 }
