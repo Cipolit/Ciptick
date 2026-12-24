@@ -26,6 +26,9 @@ public class Ciptick implements ClientModInitializer {
 		KeyMapping toggle = key("toggle", SDLScancode.SDL_SCANCODE_HOME);
 		KeyMapping config = key("config", InputConstants.KEY_U);
 
+		KeyMapping freeze = key("freeze", InputConstants.KEY_H);
+		KeyMapping step = key("tickStep", InputConstants.KEY_B);
+
 		KeyMapping noclip = key("noclip", InputConstants.KEY_N);
 		KeyMapping reach = key("reach", InputConstants.KEY_V);
 
@@ -41,6 +44,8 @@ public class Ciptick implements ClientModInitializer {
 			while (half.consumeClick()) setRate(mc, now / 2);
 			while (reset.consumeClick()) setRate(mc, 20);
 			while (toggle.consumeClick()) setRate(mc, now == 20 ? Config.INSTANCE.toggleRate : 20);
+			while (freeze.consumeClick()) toggleFreeze(mc);
+			while (step.consumeClick()) stepTick(mc);
 			while (config.consumeClick()) mc.gui.setScreen(ConfigScreen.create(null));
 		});
 	}
@@ -50,6 +55,37 @@ public class Ciptick implements ClientModInitializer {
 		float rate = level.tickRateManager().tickrate();
 		boolean clientAt20 = Config.INSTANCE.normalPlayer || (!Config.INSTANCE.syncClient && rate > 20);
 		return clientAt20 ? rate / 20f : 1f;
+	}
+
+	private static void toggleFreeze(Minecraft mc) {
+		boolean frozen = !mc.level.tickRateManager().isFrozen();
+		MinecraftServer server = mc.getSingleplayerServer();
+		if (server != null) {
+			server.execute(() -> server.tickRateManager().setFrozen(frozen));
+		} else {
+			mc.player.connection.sendCommand(frozen ? "tick freeze" : "tick unfreeze");
+		}
+		message(mc, Component.translatable("message.ciptick.freeze." + (frozen ? "on" : "off")));
+	}
+
+	private static void stepTick(Minecraft mc) {
+		if (!mc.level.tickRateManager().isFrozen()) {
+			message(mc, Component.translatable("message.ciptick.step.unfrozen"));
+			return;
+		}
+		MinecraftServer server = mc.getSingleplayerServer();
+		if (server != null) {
+			server.execute(() -> server.tickRateManager().stepGameIfPaused(1));
+		} else {
+			mc.player.connection.sendCommand("tick step 1");
+		}
+		message(mc, Component.translatable("message.ciptick.step"));
+	}
+
+	private static void message(Minecraft mc, Component text) {
+		if (Config.INSTANCE.showMessage) {
+			mc.player.sendOverlayMessage(text);
+		}
 	}
 
 	private static KeyMapping key(String name, int code) {
@@ -65,8 +101,6 @@ public class Ciptick implements ClientModInitializer {
 		} else {
 			mc.player.connection.sendCommand("tick rate " + rate);
 		}
-		if (Config.INSTANCE.showMessage) {
-			mc.player.sendOverlayMessage(Component.translatable("message.ciptick.rate", rate));
-		}
+		message(mc, Component.translatable("message.ciptick.rate", rate));
 	}
 }
