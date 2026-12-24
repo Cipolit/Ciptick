@@ -23,6 +23,15 @@ public final class Dither {
     private Dither() {
     }
 
+    public static boolean active() {
+        return Config.INSTANCE.dithering && Cheats.isNoclipping(Cheats.body);
+    }
+
+    public static float fogStart() {
+        return MARKER - (Config.INSTANCE.ditherDistance
+                + 64 * (Config.INSTANCE.ditherPixelSize - 1) + 512 * (Config.INSTANCE.ditherVisibility / 10));
+    }
+
     public static String patch(String namespace, String path, String source) {
         String call;
         if (namespace.equals("minecraft") && path.equals("shaders/core/terrain.fsh")) {
