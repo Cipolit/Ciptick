@@ -14,7 +14,10 @@ public class PlayerMixin {
 			target = "Lnet/minecraft/world/entity/player/Player;noPhysics:Z", shift = At.Shift.AFTER, ordinal = 0))
 	private void ciptick$noclip(CallbackInfo ci) {
 		Player player = (Player) (Object) this;
-		if (Cheats.isNoclipping(player)) {
+		boolean noclipping = Cheats.isNoclipping(player);
+		player.blocksBuilding = !noclipping;
+		if (noclipping) {
+			if (player.level().isClientSide()) Cheats.body = player;
 			player.noPhysics = true;
 			player.setOnGround(false);
 		}

@@ -14,6 +14,7 @@ import java.util.UUID;
 
 public class Cheats {
 	public static volatile UUID noclip;
+	public static volatile Player body;
 	private static boolean reach;
 
 	private static final AttributeModifier REACH = new AttributeModifier(
