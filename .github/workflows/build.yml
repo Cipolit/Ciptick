@@ -13,9 +13,4 @@ jobs:
       - name: javap
         run: |
           JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          dump() { javap -c -p -cp "$JAR" "$1" | awk -v m="$2" 'index($0,m) && /;$/ {f=1} f && /^$/ {exit} f' | cut -c1-200 | sed "s/^/@ /"; }
-          dump net.minecraft.world.entity.player.Player ' updatePlayerPose()'
-          dump net.minecraft.client.Camera 'void extractRenderState('
-          dump net.minecraft.client.renderer.extract.LevelExtractor ' getViewBlockingState('
-          javap -c -p -cp "$JAR" net.minecraft.client.renderer.ScreenEffectRenderer | grep -B12 -A6 'isSpectator\|noPhysics\|ViewBlocking' | sed "s/^/@ /" | cut -c1-200
-          javap -c -p -cp "$JAR" net.minecraft.client.renderer.extract.LevelExtractor | grep -A8 'smartCull\|SmartCull\|isSolidRender' | sed "s/^/@ /" | cut -c1-200
+          javap -p -cp "$JAR" net.minecraft.world.level.ClipContext | sed "s/^/@ /"
