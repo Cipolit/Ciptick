@@ -27,14 +27,41 @@
 | Noclip, while flying (singleplayer) | N |
 | Long reach, 64 blocks (singleplayer) | V |
 
+### Tick control
+
 - Speed from 1 to 200 TPS
-- Client speeds up with the server above 20 TPS
-- Optional: player moves at normal speed while the world is faster or slower
-- Smooth piston animation, 2 to 3 ticks
-- See-through blocks with pixel dithering while noclipping (optional)
-- Hover descriptions for every setting
+- Freeze ticks and step one tick at a time
+- Client speeds up with the server above 20 TPS (optional)
+- Player can move at normal speed while the world is faster or slower (optional)
 - Sound pitch follows the speed (optional)
-- Speed message on screen (optional)
+- Speed, freeze and step messages on screen (optional)
+
+### Smooth pistons
+
+- Frame-by-frame piston animation, 2 to 3 ticks long
+- Stays in step after freeze and unfreeze
+
+### Noclip
+
+- Fly through blocks, without being pushed by pistons, blocks or fluids
+- Aim past the blocks you are standing in, and place blocks around yourself
+- Third-person camera goes through walls
+
+### Noclip dithering
+
+Nearby blocks become see-through with a pixel pattern while noclipping.
+
+| Setting | Range | Default |
+|---|:-:|:-:|
+| Distance (blocks) | 1 to 32 | 4 |
+| Pixel size | 1 to 8 | 1 |
+| Nearest visibility | 0 to 100% | 50% |
+
+Supports the vanilla and Sodium terrain renderers, and keeps working when another mod disables fog, such as Camera Tweaks.
+
+### Settings
+
+- Hover over a setting to read what it does
 - English and Indonesian
 
 On multiplayer, Ciptick sends `/tick` commands, so you need operator permission.
