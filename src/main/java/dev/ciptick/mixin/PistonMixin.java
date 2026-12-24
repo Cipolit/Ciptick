@@ -57,9 +57,9 @@ public class PistonMixin {
 			float shown = (progress * 2 + partial) / Config.INSTANCE.pistonTicks;
 			if (level.tickRateManager().runsNormally()) {
 				long now = System.nanoTime();
-				if (ciptick$start == 0) ciptick$start = now;
-				float ticks = (now - ciptick$start) / 1e9f * level.tickRateManager().tickrate();
-				shown = Math.max(progressO, ticks / Config.INSTANCE.pistonTicks);
+				float rate = level.tickRateManager().tickrate();
+				if (ciptick$start == 0) ciptick$start = now - (long) ((progress * 2 + partial) / rate * 1e9f);
+				shown = (now - ciptick$start) / 1e9f * rate / Config.INSTANCE.pistonTicks;
 			}
 			cir.setReturnValue(progressO >= 1f ? 1f : Math.min(1f, shown));
 		} else if (ratio != 1f) {
