@@ -25,5 +25,7 @@
   "config.ciptick.smoothPiston": "Smooth pistons",
   "config.ciptick.pistonTicks": "Piston animation length (ticks)",
   "config.ciptick.dithering": "Noclip dithering (see-through blocks)",
-  "config.ciptick.ditherDistance": "Dithering distance (blocks)"
+  "config.ciptick.ditherDistance": "Dithering distance (blocks)",
+  "config.ciptick.ditherPixelSize": "Dithering pixel size",
+  "config.ciptick.ditherVisibility": "Dithering nearest visibility (%)"
 }

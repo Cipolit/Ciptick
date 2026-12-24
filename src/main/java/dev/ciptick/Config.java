@@ -20,6 +20,8 @@ public class Config {
 	public boolean shiftPitch = true;
 	public boolean dithering = true;
 	public int ditherDistance = 4;
+	public int ditherPixelSize = 1;
+	public int ditherVisibility = 50;
 
 	public static Config INSTANCE = load();
 
@@ -31,6 +33,8 @@ public class Config {
 					c.step = Math.clamp(c.step, 1, 20);
 					c.toggleRate = Math.clamp(c.toggleRate, 1, 200);
 					c.ditherDistance = Math.clamp(c.ditherDistance, 1, 32);
+					c.ditherPixelSize = Math.clamp(c.ditherPixelSize, 1, 8);
+					c.ditherVisibility = Math.clamp(c.ditherVisibility, 0, 100);
 					c.pistonTicks = Math.clamp(c.pistonTicks, 2f, 3f);
 					return c;
 				}

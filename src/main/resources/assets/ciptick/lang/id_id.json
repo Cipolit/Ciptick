@@ -25,5 +25,7 @@
   "config.ciptick.smoothPiston": "Piston mulus",
   "config.ciptick.pistonTicks": "Durasi animasi piston (tick)",
   "config.ciptick.dithering": "Dithering noclip (block tembus pandang)",
-  "config.ciptick.ditherDistance": "Jarak dithering (block)"
+  "config.ciptick.ditherDistance": "Jarak dithering (block)",
+  "config.ciptick.ditherPixelSize": "Ukuran pixel dithering",
+  "config.ciptick.ditherVisibility": "Keterlihatan dithering terdekat (%)"
 }
