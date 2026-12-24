@@ -14,3 +14,6 @@ jobs:
         run: |
           JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
           javap -p -cp "$JAR" net.minecraft.world.level.ClipContext | sed "s/^/@ /"
+          javap -p -cp "$JAR" net.minecraft.world.entity.Entity | grep -iE 'blocksBuilding| pick\(' | sed "s/^/@ /"
+          javap -c -p -cp "$JAR" net.minecraft.client.player.LocalPlayer | grep -E 'ClipContext|Method .*(pick|clip)' | sed "s/^/@ /" | cut -c1-200
+          javap -c -p -cp "$JAR" net.minecraft.world.entity.Entity | grep -A45 'HitResult pick(' | grep -E 'HitResult|ClipContext|clip' | sed "s/^/@ /" | cut -c1-200
