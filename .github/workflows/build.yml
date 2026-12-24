@@ -12,8 +12,8 @@ jobs:
         with: { name: Ciptick, path: build/libs/ }
       - name: javap
         run: |
-          curl -sSfL -o /tmp/sodium.jar "https://api.modrinth.com/maven/maven/modrinth/sodium/mc26.4-0.9.4-fabric/sodium-mc26.4-0.9.4-fabric.jar"
-          mkdir /tmp/s && cd /tmp/s && unzip -q /tmp/sodium.jar
-          javap -v -p net/caffeinemc/mods/sodium/mixin/core/render/world/FogRendererMixin.class | sed -n '/RuntimeVisibleAnnotations/,+25p' | sed "s/^/@ /"
-          JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          for f in assets/minecraft/shaders/core/terrain.fsh assets/minecraft/shaders/include/fog.glsl; do echo "@ === $f"; unzip -p "$JAR" $f | sed "s/^/@ /"; done
+          D=$HOME/.gradle/caches/fabric-loom
+          JAR=$(find $D -name minecraft-client.jar | head -1)
+          for c in world.entity.Entity world.entity.player.Player client.player.LocalPlayer world.entity.LivingEntity; do javap -p -cp "$JAR" net.minecraft.$c | grep -iE 'piston|fluid|closestspace|suffocat|insideblock|stuck|bubble' | sed "s/^/@ $c /"; done
+          javap -c -p -cp "$JAR" net.minecraft.world.level.block.piston.PistonMovingBlockEntity | grep -E 'static .*\(|invoke.*(Push|noPhysics|move|setDeltaMovement)' | cut -c1-200 | sed "s/^/@ /"
+          javap -c -p -cp "$JAR" net.minecraft.world.entity.Entity | awk '/ updateFluidInteraction\(| applyEffectsFromBlocks\(|boolean isAffectedByBlocks\(/{f=1} f&&/^$/{f=0} f' | grep -E '\(.*\);$|invoke|noPhysics' | cut -c1-200 | sed "s/^/@ /"
