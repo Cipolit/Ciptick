@@ -12,8 +12,10 @@ jobs:
         with: { name: Ciptick, path: build/libs/ }
       - name: javap
         run: |
+          curl -sSfL -o /tmp/sodium.jar "https://api.modrinth.com/maven/maven/modrinth/sodium/mc26.4-0.9.4-fabric/sodium-mc26.4-0.9.4-fabric.jar"
+          mkdir /tmp/s && cd /tmp/s && unzip -q /tmp/sodium.jar
+          find . -name '*.fsh' -o -name '*.vsh' -o -name '*.glsl' -o -name '*.jar' | sed "s/^/@ /"
+          for f in $(find . -name 'block_layer*' -o -name 'terrain*.fsh'); do echo "@ === $f"; sed "s/^/@ /" $f; done
+          for c in $(find . -name '*.class' | grep -iE 'ShaderLoader|ShaderChunkRenderer|ShaderParser'); do echo "@ === $c"; javap -p -cp /tmp/s ${c#./} 2>/dev/null | sed "s/^/@ /"; javap -p -cp /tmp/s $(echo ${c#./} | sed 's/\.class$//; s#/#.#g') | sed "s/^/@ /"; done
           JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          javap -p -cp "$JAR" net.minecraft.world.level.ClipContext | sed "s/^/@ /"
-          javap -p -cp "$JAR" net.minecraft.world.entity.Entity | grep -iE 'blocksBuilding| pick\(' | sed "s/^/@ /"
-          javap -c -p -cp "$JAR" net.minecraft.client.player.LocalPlayer | grep -E 'ClipContext|Method .*(pick|clip)' | sed "s/^/@ /" | cut -c1-200
-          javap -c -p -cp "$JAR" net.minecraft.world.entity.Entity | grep -A45 'HitResult pick(' | grep -E 'HitResult|ClipContext|clip' | sed "s/^/@ /" | cut -c1-200
+          echo "@ === vanilla"; unzip -p "$JAR" assets/minecraft/shaders/core/terrain.fsh | sed "s/^/@ /"
