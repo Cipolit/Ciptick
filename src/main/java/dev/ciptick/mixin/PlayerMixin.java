@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
 public class PlayerMixin {
@@ -30,5 +31,10 @@ public class PlayerMixin {
 			player.setPose(Pose.STANDING);
 			ci.cancel();
 		}
+	}
+
+	@Inject(method = "isPushedByFluid", at = @At("HEAD"), cancellable = true)
+	private void ciptick$ignoreCurrent(CallbackInfoReturnable<Boolean> cir) {
+		if (Cheats.isNoclipping((Player) (Object) this)) cir.setReturnValue(false);
 	}
 }
