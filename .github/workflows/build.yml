@@ -12,8 +12,6 @@ jobs:
         with: { name: Ciptick, path: build/libs/ }
       - name: javap
         run: |
-          D=$HOME/.gradle/caches/fabric-loom
-          JAR=$(find $D -name minecraft-client.jar | head -1)
-          for c in world.entity.Entity world.entity.player.Player client.player.LocalPlayer world.entity.LivingEntity; do javap -p -cp "$JAR" net.minecraft.$c | grep -iE 'piston|fluid|closestspace|suffocat|insideblock|stuck|bubble' | sed "s/^/@ $c /"; done
-          javap -c -p -cp "$JAR" net.minecraft.world.level.block.piston.PistonMovingBlockEntity | grep -E 'static .*\(|invoke.*(Push|noPhysics|move|setDeltaMovement)' | cut -c1-200 | sed "s/^/@ /"
-          javap -c -p -cp "$JAR" net.minecraft.world.entity.Entity | awk '/ updateFluidInteraction\(| applyEffectsFromBlocks\(|boolean isAffectedByBlocks\(/{f=1} f&&/^$/{f=0} f' | grep -E '\(.*\);$|invoke|noPhysics' | cut -c1-200 | sed "s/^/@ /"
+          JAR=$(find $HOME/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
+          javap -p -cp "$JAR" net.minecraft.world.level.material.PushReaction | sed "s/^/@ /"
+          javap -c -p -cp "$JAR" net.minecraft.world.level.block.piston.PistonMovingBlockEntity | grep -B3 -A6 'getPistonPushReaction' | cut -c1-200 | sed "s/^/@ /"
