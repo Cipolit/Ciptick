@@ -22,6 +22,8 @@
 | Reset to 20 TPS | R |
 | Toggle between 20 TPS and your own speed | Home |
 | Open settings | U |
+| Freeze / unfreeze ticks | H |
+| Step one tick, while frozen | B |
 | Noclip, while flying (singleplayer) | N |
 | Long reach, 64 blocks (singleplayer) | V |
 
@@ -29,11 +31,13 @@
 - Client speeds up with the server above 20 TPS
 - Optional: player moves at normal speed while the world is faster or slower
 - Smooth piston animation, 2 to 3 ticks
+- See-through blocks with pixel dithering while noclipping (optional)
+- Hover descriptions for every setting
 - Sound pitch follows the speed (optional)
 - Speed message on screen (optional)
 - English and Indonesian
 
-On multiplayer, Ciptick sends `/tick rate`, so you need operator permission.
+On multiplayer, Ciptick sends `/tick` commands, so you need operator permission.
 
 ## Requirements
 
@@ -49,7 +53,7 @@ On multiplayer, Ciptick sends `/tick rate`, so you need operator permission.
 ## Installation
 
 1. Install Fabric Loader for Minecraft 26.4.1.
-2. Download `ciptick-1.0.3+26.4.1.jar` from the [v1.0.3 release](https://github.com/Cipolit/Ciptick/releases/tag/v1.0.3).
+2. Download `ciptick-1.1.0+26.4.1.jar` from the [v1.1.0 release](https://github.com/Cipolit/Ciptick/releases/tag/v1.1.0).
 3. Put the Ciptick jar, Fabric API and YetAnotherConfigLib into your `mods` folder.
 
 ## Usage
