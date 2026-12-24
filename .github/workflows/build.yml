@@ -12,6 +12,8 @@ jobs:
         with: { name: Ciptick, path: build/libs/ }
       - name: javap
         run: |
-          JAR=$(find ~/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          for c in net.minecraft.client.renderer.ShaderManager net.minecraft.client.renderer.fog.FogRenderer net.minecraft.client.renderer.fog.FogData; do javap -p -cp "$JAR" $c | sed "s/^/@ /"; done
-          javap -c -p -cp "$JAR" net.minecraft.client.renderer.ShaderManager | awk '/void loadShader\(|loadShader\(.*\);/{f=1} f&&/^$/{exit} f' | grep -E 'loadShader|invoke' | cut -c1-220 | sed "s/^/@ /"
+          curl -sSfL -o /tmp/sodium.jar "https://api.modrinth.com/maven/maven/modrinth/sodium/mc26.4-0.9.4-fabric/sodium-mc26.4-0.9.4-fabric.jar"
+          mkdir /tmp/s && cd /tmp/s && unzip -q /tmp/sodium.jar
+          sed "s/^/@ /" assets/sodium/shaders/include/globals.glsl
+          sed "s/^/@ /" assets/sodium/shaders/include/fog.glsl
+          for c in $(find . -name '*.class' | grep -iE 'fog'); do echo "@ === $c"; javap -v -p $c | grep -E 'method=|value=\[|target=|Fog(Renderer|Data|Parameters)[.;]' | sed "s/^/@ /" | head -60; done
