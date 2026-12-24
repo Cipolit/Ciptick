@@ -10,9 +10,10 @@ public final class Dither {
             }
             void ciptickDither(float fogStart, float dist) {
                 if (fogStart > -500000.0) return;
+                float radius = -1000000.0 - fogStart;
                 vec2 cell = floor(gl_FragCoord.xy / 3.0);
                 float pattern = ciptickBayer2(cell * 0.5) * 0.25 + ciptickBayer2(cell);
-                if (pattern >= mix(0.25, 1.0, clamp((dist - 1.5) / 2.5, 0.0, 1.0))) discard;
+                if (pattern >= mix(0.25, 1.0, clamp((dist / radius - 0.375) / 0.625, 0.0, 1.0))) discard;
             }
 
             """;

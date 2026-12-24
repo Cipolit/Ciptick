@@ -16,7 +16,7 @@ public class FogRendererMixin {
     private void ciptick$markNoclip(CallbackInfoReturnable<FogData> cir) {
         if (!Config.INSTANCE.dithering || !Cheats.isNoclipping(Cheats.body)) return;
         FogData fog = cir.getReturnValue();
-        fog.environmentalStart = Dither.MARKER;
+        fog.environmentalStart = Dither.MARKER - Config.INSTANCE.ditherDistance;
         fog.environmentalEnd = 1.0E12F;
     }
 }
