@@ -18,6 +18,11 @@ public class Config {
 	public boolean smoothPiston = true;
 	public float pistonTicks = 2f;
 	public boolean shiftPitch = true;
+	public boolean hud = true;
+	public int hudX = 1;
+	public int hudY = 1;
+	public int hudColor = 0x55FF55;
+	public int hudFrozenColor = 0x55FFFF;
 	public boolean dithering = true;
 	public int ditherDistance = 4;
 	public int ditherPixelSize = 1;
@@ -35,6 +40,8 @@ public class Config {
 					c.ditherDistance = Math.clamp(c.ditherDistance, 1, 32);
 					c.ditherPixelSize = Math.clamp(c.ditherPixelSize, 1, 8);
 					c.ditherVisibility = Math.clamp(c.ditherVisibility, 0, 100);
+					c.hudX = Math.clamp(c.hudX, 0, 100);
+					c.hudY = Math.clamp(c.hudY, 0, 100);
 					c.pistonTicks = Math.clamp(c.pistonTicks, 2f, 3f);
 					return c;
 				}
