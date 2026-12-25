@@ -52,5 +52,14 @@
   "config.ciptick.hudX": "Posisi HUD X (%)",
   "config.ciptick.hudY": "Posisi HUD Y (%)",
   "config.ciptick.hudColor": "Warna teks HUD",
-  "config.ciptick.hudFrozenColor": "Warna teks HUD saat beku"
+  "config.ciptick.hudFrozenColor": "Warna teks HUD saat beku",
+  "key.ciptick.sprint": "Mulai/stop sprint tick",
+  "key.ciptick.checkpointSave": "Replay: simpan checkpoint",
+  "key.ciptick.checkpointRestore": "Replay: kembalikan checkpoint",
+  "message.ciptick.sprint": "Sprint tick di-toggle",
+  "message.ciptick.checkpoint.saved": "Checkpoint disimpan (radius %s)",
+  "message.ciptick.checkpoint.restored": "Checkpoint dikembalikan",
+  "message.ciptick.checkpoint.none": "Belum ada checkpoint di dimensi ini",
+  "config.ciptick.sprintTicks": "Panjang sprint (tick)",
+  "config.ciptick.replayRadius": "Radius replay (block)"
 }
