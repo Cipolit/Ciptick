@@ -32,6 +32,9 @@ public class Ciptick implements ClientModInitializer {
 		KeyMapping noclip = key("noclip", InputConstants.KEY_N);
 		KeyMapping reach = key("reach", InputConstants.KEY_V);
 
+		KeyMapping freeze = key("freeze", InputConstants.KEY_G);
+		Hud.register();
+
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			Cheats.tick(mc);
 			if (mc.level == null) return;
@@ -46,6 +49,7 @@ public class Ciptick implements ClientModInitializer {
 			while (toggle.consumeClick()) setRate(mc, now == 20 ? Config.INSTANCE.toggleRate : 20);
 			while (freeze.consumeClick()) toggleFreeze(mc);
 			while (step.consumeClick()) stepTick(mc);
+			while (freeze.consumeClick()) toggleFreeze(mc);
 			while (config.consumeClick()) mc.gui.setScreen(ConfigScreen.create(null));
 		});
 	}
@@ -85,6 +89,16 @@ public class Ciptick implements ClientModInitializer {
 	private static void message(Minecraft mc, Component text) {
 		if (Config.INSTANCE.showMessage) {
 			mc.player.sendOverlayMessage(text);
+		}
+	}
+
+	private static void toggleFreeze(Minecraft mc) {
+		boolean frozen = !mc.level.tickRateManager().isFrozen();
+		MinecraftServer server = mc.getSingleplayerServer();
+		if (server != null) {
+			server.execute(() -> server.tickRateManager().setFrozen(frozen));
+		} else {
+			mc.player.connection.sendCommand(frozen ? "tick freeze" : "tick unfreeze");
 		}
 	}
 
