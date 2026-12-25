@@ -9,8 +9,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import org.lwjgl.sdl.SDLScancode;
+
+import java.util.UUID;
 
 public class Ciptick implements ClientModInitializer {
 	private static final KeyMapping.Category CATEGORY =
@@ -29,6 +32,10 @@ public class Ciptick implements ClientModInitializer {
 		KeyMapping freeze = key("freeze", InputConstants.KEY_H);
 		KeyMapping step = key("tickStep", InputConstants.KEY_B);
 
+		KeyMapping sprint = key("sprint", InputConstants.KEY_O);
+		KeyMapping save = key("checkpointSave", InputConstants.KEY_Y);
+		KeyMapping restore = key("checkpointRestore", InputConstants.KEY_I);
+
 		KeyMapping noclip = key("noclip", InputConstants.KEY_N);
 		KeyMapping reach = key("reach", InputConstants.KEY_V);
 
@@ -36,7 +43,10 @@ public class Ciptick implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			Cheats.tick(mc);
-			if (mc.level == null) return;
+			if (mc.level == null) {
+				Replay.clear();
+				return;
+			}
 			while (noclip.consumeClick()) Cheats.toggleNoclip(mc);
 			while (reach.consumeClick()) Cheats.toggleReach(mc);
 			float now = mc.level.tickRateManager().tickrate();
@@ -48,6 +58,9 @@ public class Ciptick implements ClientModInitializer {
 			while (toggle.consumeClick()) setRate(mc, now == 20 ? Config.INSTANCE.toggleRate : 20);
 			while (freeze.consumeClick()) toggleFreeze(mc);
 			while (step.consumeClick()) stepTick(mc);
+			while (sprint.consumeClick()) toggleSprint(mc);
+			while (save.consumeClick()) replay(mc, true);
+			while (restore.consumeClick()) replay(mc, false);
 			while (config.consumeClick()) mc.gui.setScreen(ConfigScreen.create(null));
 		});
 	}
@@ -82,6 +95,39 @@ public class Ciptick implements ClientModInitializer {
 			mc.player.connection.sendCommand("tick step 1");
 		}
 		message(mc, Component.translatable("message.ciptick.step"));
+	}
+
+	private static void toggleSprint(Minecraft mc) {
+		int length = Config.INSTANCE.sprintTicks;
+		MinecraftServer server = mc.getSingleplayerServer();
+		if (server == null) {
+			mc.player.connection.sendCommand("tick sprint " + length);
+			return;
+		}
+		server.execute(() -> {
+			if (server.tickRateManager().isSprinting()) {
+				server.tickRateManager().stopSprinting(server.createCommandSourceStack());
+			} else {
+				server.tickRateManager().requestGameToSprint(length);
+			}
+		});
+		message(mc, Component.translatable("message.ciptick.sprint"));
+	}
+
+	private static void replay(Minecraft mc, boolean save) {
+		MinecraftServer server = mc.getSingleplayerServer();
+		if (server == null) {
+			mc.player.sendOverlayMessage(Component.translatable("message.ciptick.singleplayer"));
+			return;
+		}
+		UUID id = mc.player.getUUID();
+		int radius = Config.INSTANCE.replayRadius;
+		server.execute(() -> {
+			ServerPlayer player = server.getPlayerList().getPlayer(id);
+			if (player == null) return;
+			if (save) Replay.save(player, radius);
+			else Replay.restore(player);
+		});
 	}
 
 	private static void message(Minecraft mc, Component text) {

@@ -52,5 +52,14 @@
   "config.ciptick.hudX": "HUD position X (%)",
   "config.ciptick.hudY": "HUD position Y (%)",
   "config.ciptick.hudColor": "HUD text color",
-  "config.ciptick.hudFrozenColor": "HUD text color when frozen"
+  "config.ciptick.hudFrozenColor": "HUD text color when frozen",
+  "key.ciptick.sprint": "Start/stop tick sprint",
+  "key.ciptick.checkpointSave": "Replay: save checkpoint",
+  "key.ciptick.checkpointRestore": "Replay: restore checkpoint",
+  "message.ciptick.sprint": "Tick sprint toggled",
+  "message.ciptick.checkpoint.saved": "Checkpoint saved (radius %s)",
+  "message.ciptick.checkpoint.restored": "Checkpoint restored",
+  "message.ciptick.checkpoint.none": "No checkpoint in this dimension",
+  "config.ciptick.sprintTicks": "Sprint length (ticks)",
+  "config.ciptick.replayRadius": "Replay radius (blocks)"
 }
