@@ -1,11 +1,14 @@
 package dev.ciptick;
 
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+
+import java.awt.Color;
 
 public class ConfigScreen {
 	public static Screen create(Screen parent) {
@@ -85,6 +88,31 @@ public class ConfigScreen {
 								.description(OptionDescription.of(text("ditherVisibility.desc")))
 								.binding(50, () -> c.ditherVisibility, v -> c.ditherVisibility = v)
 								.controller(o -> IntegerSliderControllerBuilder.create(o).range(0, 100).step(10))
+								.build())
+						.option(Option.<Boolean>createBuilder()
+								.name(text("hud"))
+								.binding(true, () -> c.hud, v -> c.hud = v)
+								.controller(TickBoxControllerBuilder::create)
+								.build())
+						.option(Option.<Integer>createBuilder()
+								.name(text("hudX"))
+								.binding(1, () -> c.hudX, v -> c.hudX = v)
+								.controller(o -> IntegerSliderControllerBuilder.create(o).range(0, 100).step(1))
+								.build())
+						.option(Option.<Integer>createBuilder()
+								.name(text("hudY"))
+								.binding(1, () -> c.hudY, v -> c.hudY = v)
+								.controller(o -> IntegerSliderControllerBuilder.create(o).range(0, 100).step(1))
+								.build())
+						.option(Option.<Color>createBuilder()
+								.name(text("hudColor"))
+								.binding(new Color(0x55FF55), () -> new Color(c.hudColor), v -> c.hudColor = v.getRGB() & 0xFFFFFF)
+								.controller(ColorControllerBuilder::create)
+								.build())
+						.option(Option.<Color>createBuilder()
+								.name(text("hudFrozenColor"))
+								.binding(new Color(0x55FFFF), () -> new Color(c.hudFrozenColor), v -> c.hudFrozenColor = v.getRGB() & 0xFFFFFF)
+								.controller(ColorControllerBuilder::create)
 								.build())
 						.build())
 				.save(Config::save)
