@@ -54,12 +54,16 @@
   "config.ciptick.hudColor": "Warna teks HUD",
   "config.ciptick.hudFrozenColor": "Warna teks HUD saat beku",
   "key.ciptick.sprint": "Mulai/stop sprint tick",
-  "key.ciptick.checkpointSave": "Replay: simpan checkpoint",
-  "key.ciptick.checkpointRestore": "Replay: kembalikan checkpoint",
   "message.ciptick.sprint": "Sprint tick di-toggle",
-  "message.ciptick.checkpoint.saved": "Checkpoint disimpan (radius %s)",
-  "message.ciptick.checkpoint.restored": "Checkpoint dikembalikan",
-  "message.ciptick.checkpoint.none": "Belum ada checkpoint di dimensi ini",
   "config.ciptick.sprintTicks": "Panjang sprint (tick)",
-  "config.ciptick.replayRadius": "Radius replay (block)"
+  "config.ciptick.replayRadius": "Radius replay (block)",
+  "key.ciptick.replayRecord": "Replay: mulai/stop rekam",
+  "key.ciptick.replayBack": "Replay: mundur 1 tick",
+  "key.ciptick.replayPlay": "Replay: putar/jeda",
+  "message.ciptick.replay.start": "Merekam (radius %s)",
+  "message.ciptick.replay.stop": "Rekaman dihentikan",
+  "message.ciptick.replay.none": "Belum ada rekaman di sini",
+  "message.ciptick.replay.position": "Replay tick %s/%s",
+  "config.ciptick.replayTicks": "Panjang rekaman (tick)",
+  "config.ciptick.replayDelay": "Jeda putar per tick"
 }
