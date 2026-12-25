@@ -19,7 +19,9 @@ public class Config {
 	public float pistonTicks = 2f;
 	public boolean shiftPitch = true;
 	public int sprintTicks = 200;
-	public int replayRadius = 16;
+	public int replayRadius = 8;
+	public int replayTicks = 600;
+	public int replayDelay = 10;
 	public boolean hud = true;
 	public int hudX = 1;
 	public int hudY = 1;
@@ -43,7 +45,9 @@ public class Config {
 					c.ditherPixelSize = Math.clamp(c.ditherPixelSize, 1, 8);
 					c.ditherVisibility = Math.clamp(c.ditherVisibility, 0, 100);
 					c.sprintTicks = Math.clamp(c.sprintTicks, 20, 6000);
-					c.replayRadius = Math.clamp(c.replayRadius, 4, 32);
+					c.replayRadius = Math.clamp(c.replayRadius, 4, 16);
+					c.replayTicks = Math.clamp(c.replayTicks, 100, 2000);
+					c.replayDelay = Math.clamp(c.replayDelay, 1, 40);
 					c.hudX = Math.clamp(c.hudX, 0, 100);
 					c.hudY = Math.clamp(c.hudY, 0, 100);
 					c.pistonTicks = Math.clamp(c.pistonTicks, 2f, 3f);

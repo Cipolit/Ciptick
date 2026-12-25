@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.Level;
 import org.lwjgl.sdl.SDLScancode;
 
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public class Ciptick implements ClientModInitializer {
 	private static final KeyMapping.Category CATEGORY =
@@ -33,13 +35,16 @@ public class Ciptick implements ClientModInitializer {
 		KeyMapping step = key("tickStep", InputConstants.KEY_B);
 
 		KeyMapping sprint = key("sprint", InputConstants.KEY_O);
-		KeyMapping save = key("checkpointSave", InputConstants.KEY_Y);
-		KeyMapping restore = key("checkpointRestore", InputConstants.KEY_I);
+		KeyMapping save = key("replayRecord", InputConstants.KEY_Y);
+		KeyMapping restore = key("replayBack", InputConstants.KEY_I);
+		KeyMapping play = key("replayPlay", InputConstants.KEY_G);
 
 		KeyMapping noclip = key("noclip", InputConstants.KEY_N);
 		KeyMapping reach = key("reach", InputConstants.KEY_V);
 
 		Hud.register();
+
+		ServerTickEvents.END_SERVER_TICK.register(Replay::tick);
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			Cheats.tick(mc);
@@ -59,8 +64,9 @@ public class Ciptick implements ClientModInitializer {
 			while (freeze.consumeClick()) toggleFreeze(mc);
 			while (step.consumeClick()) stepTick(mc);
 			while (sprint.consumeClick()) toggleSprint(mc);
-			while (save.consumeClick()) replay(mc, true);
-			while (restore.consumeClick()) replay(mc, false);
+			while (save.consumeClick()) replay(mc, player -> Replay.toggleRecord(player, Config.INSTANCE.replayRadius));
+			while (restore.consumeClick()) replay(mc, Replay::back);
+			while (play.consumeClick()) replay(mc, Replay::play);
 			while (config.consumeClick()) mc.gui.setScreen(ConfigScreen.create(null));
 		});
 	}
@@ -90,7 +96,9 @@ public class Ciptick implements ClientModInitializer {
 		}
 		MinecraftServer server = mc.getSingleplayerServer();
 		if (server != null) {
-			server.execute(() -> server.tickRateManager().stepGameIfPaused(1));
+			server.execute(() -> {
+				if (!Replay.forward(server)) server.tickRateManager().stepGameIfPaused(1);
+			});
 		} else {
 			mc.player.connection.sendCommand("tick step 1");
 		}
@@ -114,19 +122,16 @@ public class Ciptick implements ClientModInitializer {
 		message(mc, Component.translatable("message.ciptick.sprint"));
 	}
 
-	private static void replay(Minecraft mc, boolean save) {
+	private static void replay(Minecraft mc, Consumer<ServerPlayer> action) {
 		MinecraftServer server = mc.getSingleplayerServer();
 		if (server == null) {
 			mc.player.sendOverlayMessage(Component.translatable("message.ciptick.singleplayer"));
 			return;
 		}
 		UUID id = mc.player.getUUID();
-		int radius = Config.INSTANCE.replayRadius;
 		server.execute(() -> {
 			ServerPlayer player = server.getPlayerList().getPlayer(id);
-			if (player == null) return;
-			if (save) Replay.save(player, radius);
-			else Replay.restore(player);
+			if (player != null) action.accept(player);
 		});
 	}
 
