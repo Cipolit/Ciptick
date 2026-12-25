@@ -13,5 +13,14 @@ jobs:
       - name: javap
         run: |
           JAR=$(find $HOME/.gradle/caches/fabric-loom -name minecraft-client.jar | head -1)
-          javap -p -cp "$JAR" net.minecraft.world.level.material.PushReaction | sed "s/^/@ /"
-          javap -c -p -cp "$JAR" net.minecraft.world.level.block.piston.PistonMovingBlockEntity | grep -B3 -A6 'getPistonPushReaction' | cut -c1-200 | sed "s/^/@ /"
+          j() { javap -p -cp "$JAR" net.minecraft.$1 | grep -E "$2" | sed "s/^ */@ $1: /"; }
+          j server.ServerTickRateManager 'public'
+          j world.level.block.entity.BlockEntity ' (saveWithFullMetadata|saveWithoutMetadata|loadWithComponents|loadCustomOnly|setChanged)\('
+          j world.level.storage.TagValueInput 'static'
+          j world.ticks.LevelChunkTicks 'public'
+          j world.ticks.LevelTicks 'public'
+          j world.ticks.ScheduledTick '.'
+          j server.level.ServerLevel 'BlockEvents|getBlockTicks|getFluidTicks|scheduleTick|sendBlockUpdated'
+          j world.level.chunk.LevelChunk 'Ticks|getBlockEntity\('
+          j world.level.block.Block 'int UPDATE_'
+          j util.ProblemReporter '.'
